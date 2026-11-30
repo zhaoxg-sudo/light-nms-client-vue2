@@ -2,7 +2,12 @@
   <div class="screen-page" :class="{ 'screen-full': isFullScreen }">
     <!-- 顶部导航 -->
     <div class="top-bar">
-      <div class="top-left"></div>
+      <div class="top-left">
+        <span class="user-label">用户：</span>
+        <span class="user-val">{{ get_user_info.user.username || '--' }}</span>
+        <span class="tenant-label">租户：</span>
+        <span class="tenant-val">{{ get_user_info.user.fullname || '--' }}</span>
+      </div>
       <div class="top-title">LED智慧照明管理平台</div>
       <div class="top-right">
         <button class="btn" @click="refreshAll">刷新</button>
@@ -56,7 +61,7 @@
       </div>
 
             <!-- 中间地图 -->
-      <div class="center-box">
+      <div ref="amap" class="center-box">
         <dv-border-box-1 class="panel map-panel">
           <div class="map-wrapper">
             <!-- 地图容器：只放地图，高德初始化会清空这里 -->
@@ -561,6 +566,9 @@ export default {
         this.$nextTick(() => {
           const fullBtn = document.querySelector('.top-right .btn:nth-child(2)')
           if (fullBtn) fullBtn.blur()
+          // 和按钮退出逻辑保持一致：缩回左树 + 重算宽高
+          $('.orgTreeList').removeClass('treeListShow')
+          this.getHeightsWidths()
         })
       }
     })
@@ -931,7 +939,10 @@ export default {
         if (!document.fullscreenElement) {
           await document.documentElement.requestFullscreen()
         } else {
-          await document.exitFullscreen()
+          // 关键：退出前先让左树先缩回，再退出全屏
+          $('.orgTreeList').removeClass('treeListShow')
+          this.getHeightsWidths()
+          document.exitFullscreen()
         }
       } catch (err) {
         console.error('全屏失败：', err)
@@ -1756,7 +1767,22 @@ export default {
   position: relative;
 }
 
-.top-left,
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.user-label,
+.tenant-label {
+  color: #78c8e8;
+}
+.user-val,
+.tenant-val {
+  color: #fff;
+  font-weight: bold;
+}
+
 .top-right {
   display: flex;
   align-items: center;

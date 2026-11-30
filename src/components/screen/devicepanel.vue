@@ -97,35 +97,6 @@
           <p>功率因数: 0.98</p>
         </div>
       </div>
-
-      <!-- 直流回路区 -->
-      <!-- <div class="dc-loop-card">
-        <div class="dc-label">直流回路</div>
-        <div class="dc-content">
-          <p class="dc-item">回路: {{ currentDcIndex + 1 }}</p>
-          <p class="dc-item">直流电压: {{ dcLoopList[currentDcIndex].voltage }}V</p>
-          <p class="dc-item">直流电流: {{ dcLoopList[currentDcIndex].current }}A</p>
-          <p class="dc-item">直流功率: {{ dcLoopList[currentDcIndex].power }}kW</p>
-
-          <div class="dc-arrow-group">
-            <el-button
-              icon="el-icon-arrow-left"
-              circle
-              size="mini"
-              class="dc-arrow-btn"
-              @click="prevDcLoop">
-            </el-button>
-
-            <el-button
-              icon="el-icon-arrow-right"
-              circle
-              size="mini"
-              class="dc-arrow-btn"
-              @click="nextDcLoop">
-            </el-button>
-          </div>
-        </div>
-      </div> -->
       <!-- 直流回路区 -->
       <div class="dc-loop-card">
         <div class="dc-label">直流回路</div>
@@ -135,7 +106,7 @@
             type="primary"
             class="dc-toggle-btn"
             @click="toggleDcAll">
-            {{ showAllDc ? '返回单路' : '查看全部6路' }}
+            {{ showAllDc ? '返回单路' : '查看全部回路' }}
           </el-button>
 
           <div v-if="showAllDc" class="dc-all-cards">
@@ -195,35 +166,13 @@
           @click="toggleSwitch(item)"
         >
           <span class="status-tag">
-            {{ item.status ? '通' : '断' }}
+            {{ item.status ? '开' : '关' }}
           </span>
 
           <p class="loop-name">回路{{ item.id }}</p>
-          <p class="loop-tip">鼠标切换通路/断路</p>
+          <p class="loop-tip">鼠标切换开/关</p>
         </div>
       </div>
-
-      <!-- 调光回路 -->
-      <!-- <div class="dimmer-loop-row">
-        <div class="dimmer-item" v-for="item in dimmerLoops" :key="item.id">
-          <div class="dimmer-header">
-            <span>调光回路{{ item.id }}</span>
-            <el-button size="mini" type="primary" @click="sendDimmerCmd(item)">调光</el-button>
-          </div>
-          <div
-             @mousedown.native.stop
-             @pointerdown.native.stop
-             @touchstart.native.stop
-             @mouseup.native.stop>
-            <el-slider
-              v-model="item.brightness"
-              :min="0"
-              :max="100"
-            ></el-slider>
-          </div>
-          <p class="brightness-val">亮度: {{ item.brightness }}</p>
-        </div>
-      </div> -->
       <!-- 调光回路 -->
       <div class="dimmer-loop-row">
         <div class="dimmer-item" v-for="item in dimmerLoops" :key="item.id">
