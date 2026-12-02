@@ -575,8 +575,12 @@ export default {
 
     // 【MODIFIED-新增】F11 按键兜底同步（主识别仍走 resize 里的 syncFullState）
     this.__f11KeyHandler = (e) => {
-      if (e.key === 'F11') {
-        this.$nextTick(() => this.syncFullState())
+      // if (e.key === 'F11') {
+      //   this.$nextTick(() => this.syncFullState())
+      // }
+      if (e.code === 'F11') {
+        e.preventDefault() // 阻止浏览器原生F11全屏
+        this.toggleFullScreen() // 调用你页面大屏切换函数，统一逻辑
       }
     }
     document.addEventListener('keydown', this.__f11KeyHandler)
