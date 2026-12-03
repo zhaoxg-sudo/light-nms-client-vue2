@@ -51,7 +51,7 @@
               </template>
             </el-table-column>
           </el-table>
-          <div v-if="currentAlarmList.length === 0" class="empty-tip">暂无当前告警</div>
+          <!-- <div v-if="currentAlarmList.length === 0" class="empty-tip">暂无当前告警</div> -->
         </div>
       </el-tab-pane>
 

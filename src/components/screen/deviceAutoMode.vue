@@ -31,11 +31,11 @@
           <el-tab-pane label="定时时段" name="time">
             <div class="task-table-wrap">
               <div class="task-header">
-                <span>起始任务</span>
-                <span>通道</span>
-                <span v-for="i in 10" :key="i">{{ i }}</span>
-                <span>定时时间</span>
-                <span>操作</span>
+                <span>定时任务</span>
+                <span>回路</span>
+                <span v-for="i in 6" :key="i">{{ i }}</span>
+                <span class="time-header">定时时间</span>
+                <!-- <span>操作</span> -->
               </div>
               <div
                 class="task-row"
@@ -43,8 +43,8 @@
                 :key="index"
               >
                 <span>{{ item.taskLabel }}</span>
-                <span>回路</span>
-                <span v-for="ch in 10" :key="ch">{{ item.ch[ch - 1] }}</span>
+                <span>动作</span>
+                <span v-for="ch in 6" :key="ch">{{ item.ch[ch - 1] }}</span>
                 <el-time-picker
                   v-model="item.time"
                   format="HH:mm:ss"
@@ -70,11 +70,11 @@
           <el-tab-pane label="定时时段" name="time">
             <div class="task-table-wrap">
               <div class="task-header">
-                <span>起始任务</span>
-                <span>通道</span>
-                <span v-for="i in 10" :key="i">{{ i }}</span>
-                <span>定时时间</span>
-                <span>操作</span>
+                <span>定时任务</span>
+                <span>回路</span>
+                <span v-for="i in 6" :key="i">{{ i }}</span>
+                <span class="time-header">定时时间</span>
+                <!-- <span>操作</span> -->
               </div>
               <div
                 class="task-row"
@@ -82,8 +82,8 @@
                 :key="index"
               >
                 <span>{{ item.taskLabel }}</span>
-                <span>回路</span>
-                <span v-for="ch in 10" :key="ch">{{ item.ch[ch - 1] }}</span>
+                <span>动作</span>
+                <span v-for="ch in 6" :key="ch">{{ item.ch[ch - 1] }}</span>
                 <el-time-picker
                   v-model="item.time"
                   format="HH:mm:ss"
@@ -111,9 +111,9 @@
               <div class="task-header">
                 <span>起始任务</span>
                 <span>通道</span>
-                <span v-for="i in 10" :key="i">{{ i }}</span>
-                <span>定时时间</span>
-                <span>操作</span>
+                <span v-for="i in 6" :key="i">{{ i }}</span>
+                <span class="time-header">定时时间</span>
+                <!-- <span>操作</span> -->
               </div>
               <div
                 class="task-row"
@@ -121,8 +121,8 @@
                 :key="index"
               >
                 <span>{{ item.taskLabel }}</span>
-                <span>回路</span>
-                <span v-for="ch in 10" :key="ch">{{ item.ch[ch - 1] }}</span>
+                <span>动作</span>
+                <span v-for="ch in 6" :key="ch">{{ item.ch[ch - 1] }}</span>
                 <el-time-picker
                   v-model="item.time"
                   format="HH:mm:ss"
@@ -177,12 +177,12 @@
 
       <div class="channel-grid">
         <div class="grid-row">
-          <span>通道</span>
-          <span v-for="i in 10" :key="i">{{ i }}</span>
+          <span>回路</span>
+          <span v-for="i in 6" :key="i">{{ i }}</span>
         </div>
         <div class="grid-row">
-          <span>回路</span>
-          <span v-for="i in 10" :key="i">
+          <span>动作</span>
+          <span v-for="i in 6" :key="i">
             <el-select v-model="tempCh[i - 1]" size="mini">
               <el-option label="关" value="关"></el-option>
               <el-option label="开" value="开"></el-option>
@@ -191,7 +191,7 @@
         </div>
         <div class="grid-row">
           <span>亮度</span>
-          <span v-for="i in 10" :key="i">
+          <span v-for="i in 6" :key="i">
             <el-input v-model.number="tempBright[i - 1]" size="mini"></el-input>
           </span>
         </div>
@@ -242,8 +242,8 @@ export default {
       editIndex: -1,
       currentModeNum: 1,
       formTaskType: 'start',
-      tempCh: ['关', '关', '关', '关', '关', '关', '关', '关', '关', '关'],
-      tempBright: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      tempCh: ['关', '关', '关', '关', '关', '关'],
+      tempBright: [0, 0, 0, 0, 0, 0],
       tempTime: '00:00:00'
     }
   },
@@ -264,8 +264,8 @@ export default {
       this.editIndex = -1
       this.currentModeNum = modeNum
       this.formTaskType = 'start'
-      this.tempCh = ['关', '关', '关', '关', '关', '关', '关', '关', '关', '关']
-      this.tempBright = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      this.tempCh = ['关', '关', '关', '关', '关', '关']
+      this.tempBright = [0, 0, 0, 0, 0, 0]
       this.tempTime = '00:00:00'
       this.taskDialogVisible = true
     },
@@ -314,14 +314,14 @@ export default {
       this.setTaskListByMode(modeNum, list)
     },
     quickDim () {
-      this.tempCh = ['开', '开', '开', '开', '开', '开', '开', '开', '开', '开']
-      this.tempBright = [50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
+      this.tempCh = ['开', '开', '开', '开', '开', '开']
+      this.tempBright = [50, 50, 50, 50, 50, 50]
     },
     quickAllOpen () {
-      this.tempCh = ['开', '开', '开', '开', '开', '开', '开', '开', '开', '开']
+      this.tempCh = ['开', '开', '开', '开', '开', '开']
     },
     quickAllPass () {
-      this.tempBright = [100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
+      this.tempBright = [100, 100, 100, 100, 100, 100]
     },
     // ✅ 新增弹窗关闭回调
     handleCloseDialog () {
@@ -356,7 +356,7 @@ export default {
   margin: 8px 0;
   overflow-x: auto;
 }
-.task-header, .task-row {
+/* .task-header, .task-row {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -383,6 +383,59 @@ export default {
 .task-header > span:nth-child(14),
 .task-row > .operate {
   min-width: 110px;
+} */
+.task-header, .task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+.task-header > span:nth-child(1),
+.task-row > span:nth-child(1) {
+  flex: 0 0 70px;
+}
+.task-header > span:nth-child(2),
+.task-row > span:nth-child(2) {
+  flex: 0 0 45px;
+}
+/* 6个通道 1~6 */
+.task-header > span:nth-child(n+3):nth-child(-n+8),
+.task-row > span:nth-child(n+3):nth-child(-n+8) {
+  flex: 0 0 32px;
+  text-align: center;
+}
+/* 定时时间 */
+/* .task-header > span:nth-child(9),
+.task-row > .el-time-picker {
+  flex: 0 0 100px;
+} */
+/* 定时时间：表头文字和下面时间选择器上下对齐 */
+.time-header {
+  flex: 0 0 100px;
+  padding-left: 4px;
+  box-sizing: border-box;
+}
+
+.task-row > .el-time-picker {
+  flex: 0 0 100px;
+  width: 100px !important;
+}
+
+/* 操作 */
+.task-header > span:nth-child(10) {
+  flex: 0 0 110px;
+  padding-left: 8px;  /* 表头文字左移，对齐下面按钮 */
+}
+.task-row > .operate {
+  flex: 0 0 110px;
+  padding-left: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.task-row .el-time-picker {
+  width: 100px !important;
 }
 
 .grid-row {

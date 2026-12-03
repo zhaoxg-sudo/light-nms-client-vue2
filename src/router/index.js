@@ -85,7 +85,7 @@ const router = new Router({
         },
         {
           path: '/screen',
-          name: '大屏管理',
+          name: '地图管理',
           component: screen
         }
       ]

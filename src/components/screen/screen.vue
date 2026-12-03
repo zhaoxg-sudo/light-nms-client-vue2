@@ -11,7 +11,7 @@
       <div class="top-title">LED智慧照明管理平台</div>
       <div class="top-right">
         <button class="btn" @click="refreshAll">刷新</button>
-        <button class="btn" @click="toggleFullScreen">{{ isFullScreen ? '退出大屏' : '大屏' }}</button>
+        <button class="btn" @click="toggleFullScreen">{{ isFullScreen ? '退出全屏' : '全屏' }}</button>
         <button class="btn" :style="{background: onlyMapMode ? '#00c48c' : '#00ffff'}" @click="switchOnlyMap">
           {{ onlyMapMode ? '退出全地图' : '全地图' }}
         </button>
@@ -100,6 +100,7 @@
     type="primary"
     class="quick-panel-btn"
     style="padding:0 4px;height:20px;font-size:11px;"
+    title="点击进入设备面板"
     @click.stop="openDevicePanel(dev.id)"
   >
     设备面板

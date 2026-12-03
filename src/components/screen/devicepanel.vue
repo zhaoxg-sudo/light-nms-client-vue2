@@ -3,6 +3,7 @@
     title="设备控制面板"
     :visible.sync="visible"
     width="1200px"
+    :show-close="false"
     @close="handleClose"
     custom-class="dark-panel-dialog"
     append-to-body
@@ -13,6 +14,14 @@
     <template slot="title">
       <div style="width: 100%; text-align: center;">
         <span style="font-size: 22px; font-weight: bold; color: #00ffff; letter-spacing: 2px;">设备控制面板</span>
+        <el-button
+          size="mini"
+          type="text"
+          icon="el-icon-close"
+          @click="handleClose"
+          style="position: absolute; right: 16px; top: 8px; color:#00ffff; font-size:15px;">
+          退出
+      </el-button>
       </div>
     </template>
 
