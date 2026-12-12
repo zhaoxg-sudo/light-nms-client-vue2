@@ -84,7 +84,7 @@
           </div>
           <div class="col-md-6" v-if="upData.protocoltype === '2' && upData.stationtype!=0">
             <div class="form-group">
-              <label class="col-sm-6 control-label">维度</label>
+              <label class="col-sm-6 control-label">纬度</label>
               <div class="col-sm-6">
                 <input type="text" class="form-control" v-model="upData.gpslat" style="width:130px;">
               </div>

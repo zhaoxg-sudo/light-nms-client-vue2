@@ -25,6 +25,9 @@
             <td>设备类型</td>
             <td>设备ip</td>
             <td>设备port</td>
+            <td>DTU序列号</td>
+            <td>GPS经度</td>
+            <td>GPS纬度</td>
           </tr>
         </thead>
         <tbody>
@@ -37,6 +40,9 @@
               {{item.ipport}}
               <!-- <button type="submit" class="btn btn-sm btn-default" @click="deleteItem(item.deviceid)">删除</button> -->
             </td>
+             <td>{{item.dtusn}}</td>
+             <td>{{item.gpslng}}</td>
+             <td>{{item.gpslat}}</td>
           </tr>
         </tbody>
       </table>

@@ -72,7 +72,7 @@
               <div class="map-search-wrap">
                 <el-input
                   v-model="searchKey"
-                  placeholder="搜索设备ID/名称 | 地址地点"
+                  placeholder="搜索:设备ID/名称"
                   clearable
                   prefix-icon="el-icon-search"
                   @input="handleSearch"
@@ -95,17 +95,23 @@
                         {{ dev.devChannelOnline === 'online' ? '在线' : '离线' }}
                       </span>
                    <span style="white-space: nowrap; margin-left:8px;">
-  <el-button
-    size="mini"
-    type="primary"
-    class="quick-panel-btn"
-    style="padding:0 4px;height:20px;font-size:11px;"
-    title="点击进入设备面板"
-    @click.stop="openDevicePanel(dev.id)"
-  >
-    设备面板
-  </el-button>
-</span>
+                    <el-tooltip
+                      content="点击进入设备面板"
+                      placement="top-start"
+                      popper-class="device-panel-tip"
+                    >
+                      <el-button
+                        size="mini"
+                        type="primary"
+                        class="quick-panel-btn"
+                        style="padding:0 4px;height:20px;font-size:11px;"
+                        @click.stop="openDevicePanel(dev.id)"
+                        @dblclick.stop="openDevicePanel(dev.id)"
+                      >
+                        设备控制面板
+                      </el-button>
+                    </el-tooltip>
+                  </span>
 
                     </div>
                   </div>
@@ -164,26 +170,6 @@
         </dv-border-box-1>
       </div>
 
-      <!-- <div class="right-box" v-show="!onlyMapMode">
-        <dv-border-box-1 class="panel">
-          <div class="panel-title">设备</div>
-          <el-input type="text" class="search-input" placeholder="搜索名称/ID" v-model="deviceSearch" clearable prefix-icon="el-icon-search" />
-          <table class="device-table">
-            <thead>
-              <tr><th>序号</th><th>点位名称</th><th>点位ID</th><th>状态</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="(item, idx) in tableList" :key="item.id" @click="handleClickRow(item.id)" @dblclick="openDevicePanel(item.id)">
-                <td>{{ idx + 1 }}</td>
-                <td>{{ item.name || "未命名" }}</td>
-                <td>{{ item.id }}</td>
-                <td :class="item.online ? 'online' : 'offline'">{{ item.online ? "在线" : "离线" }}</td>
-              </tr>
-              <tr v-if="tableList.length === 0"><td colspan="4">暂无点位数据</td></tr>
-            </tbody>
-          </table>
-        </dv-border-box-1>
-      </div> -->
       <div class="right-box" v-show="!onlyMapMode">
         <dv-border-box-1 class="panel">
           <!-- 标题：单独一行，居中 -->
@@ -396,7 +382,7 @@ export default {
       deviceonoffline: 'deviceonoffline',
       gpschannelonoffline: 'gpschannelonoffline'
     }),
-    hasPointEditPerm () { return this.userPermissions.includes('point:edit') },
+    hasPointEditPerm () { return this.userPermissions.includes('point:powered') },
     userPermissions () {
       const usertype = this.get_user_info && this.get_user_info.user && this.get_user_info.user.usertype
       const perms = []
@@ -2382,9 +2368,46 @@ export default {
 .map-ui-overlay > * {
   pointer-events: auto;
 }
+::v-deep .device-panel-tip {
+  background: rgba(8, 18, 36, 0.95) !important;
+  border: 1px solid #3998ff !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  padding: 5px 9px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4) !important;
+}
+::v-deep .device-panel-tip .popper__arrow::after {
+  border-top-color: rgba(8, 18, 36, 0.95) !important;
+}
+/* 搜索框文字清晰化 */
+::v-deep .map-search-wrap .el-input__inner {
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 4px rgba(0, 255, 255, 0.35);
+}
+
+/* placeholder 也稍微清晰一点 */
+::v-deep .map-search-wrap .el-input__inner::placeholder {
+  color: #9cb6d4 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.5px;
+}
+
 </style>
 <style>
 body.is-screen-full .bottomTools {
   display: none !important;
+}
+.map-search-wrap .el-input__inner {
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+.map-search-wrap .el-input__inner::placeholder {
+  color: #a0c2e8 !important;
+  font-size: 13px !important;
 }
 </style>

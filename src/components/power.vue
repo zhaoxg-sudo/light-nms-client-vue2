@@ -140,7 +140,7 @@ export default {
     })
     // 4G dtu power_off alzrm
     this.sockets.subscribe('dtupoweroff', (data) => {
-      console.log('🔔 4G dtu power_off', data)
+      console.log('🔔 4G dtu power_onoff', data)
       // ✅【改】ws回调里面只设置标记，不调用play
       if (data.status === 'poweroff') {
         this.playSignal = 'alarm'

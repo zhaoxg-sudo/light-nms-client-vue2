@@ -10,11 +10,20 @@
     custom-class="dark-dialog"
     append-to-body="false"
     modal-append-to-body="false"
+    :show-close="false"
   >
   <!-- ✅ 新增标题插槽，文字居中，对齐devicepanel样式 -->
   <template slot="title">
     <div style="width:100%;text-align:center;">
       <span style="font-size:22px;font-weight:bold;color:#40c9ff;letter-spacing:2px;">操作日志</span>
+      <el-button
+        size="mini"
+        type="text"
+        icon="el-icon-close"
+        @click="handleClose"
+        style="position: absolute; right: 32px; top: 16px; color:#00ffff; font-size:15px;">
+        退出
+      </el-button>
     </div>
   </template>
     <!-- 查询表单 -->
