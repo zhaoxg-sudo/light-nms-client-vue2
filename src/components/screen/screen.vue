@@ -171,94 +171,92 @@
       </div>
 
       <div class="right-box" v-show="!onlyMapMode">
-        <dv-border-box-1 class="panel">
-          <!-- 标题：单独一行，居中 -->
-          <div class="panel-title">设备</div>
-          <!-- Tab 下移，标题下面 -->
-          <div class="tab-bar">
-            <div
-              class="tab-item"
-              :class="{active: activeDeviceTab === '直流柜'}"
-              @click="activeDeviceTab = '直流柜'"
-            >直流柜</div>
-            <div
-              class="tab-item"
-              :class="{active: activeDeviceTab === '4G-DTU'}"
-              @click="activeDeviceTab = '4G-DTU'"
-            >4G-DTU</div>
-          </div>
-          <!-- Tab1：设备1 -->
-          <div v-show="activeDeviceTab === '直流柜'">
-            <el-input
-              type="text"
-              class="search-input"
-              placeholder="搜索名称/ID"
-              v-model="deviceSearch"
-              clearable
-              prefix-icon="el-icon-search"
-            />
-            <table class="device-table">
-              <thead>
-                <tr>
-                  <th>序号</th>
-                  <th>点位名称</th>
-                  <th>点位ID</th>
-                  <th>状态</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(item, idx) in tableList" :key="item.id" @click="handleClickRow(item.id)" @dblclick="openDevicePanel(item.id)">
-                  <td>{{ idx + 1 }}</td>
-                  <td>{{ item.name || "未命名" }}</td>
-                  <td>{{ item.id }}</td>
-                  <!-- <span style="color:#fff;">DEBUG:{{item.devChannelOnline}}</span> -->
-                  <td :class="item.devChannelOnline === 'online' ? 'online' : item.devChannelOnline === 'unknown' ? 'unknown' : 'offline'">
-                    {{ item.devChannelOnline === 'online' ? '在线' : item.devChannelOnline === 'unknown' ? '身份异常' : '离线' }}
-                  </td>
+  <dv-border-box-1 class="panel">
+    <div class="panel-title">设备</div>
+    <div class="tab-bar">
+      <div
+        class="tab-item"
+        :class="{active: activeDeviceTab === '直流柜'}"
+        @click="activeDeviceTab = '直流柜'"
+      >直流柜</div>
+      <div
+        class="tab-item"
+        :class="{active: activeDeviceTab === '4G-DTU'}"
+        @click="activeDeviceTab = '4G-DTU'"
+      >4G-DTU</div>
+    </div>
 
-                </tr>
-                <tr v-if="tableList.length === 0">
-                  <td colspan="4">暂无点位数据</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <!-- Tab2：设备2 -->
-          <div v-show="activeDeviceTab === '4G-DTU'">
-            <el-input
-              type="text"
-              class="search-input"
-              placeholder="搜索名称/ID"
-              v-model="deviceSearch"
-              clearable
-              prefix-icon="el-icon-search"
-            />
-            <table class="device-table">
-              <thead>
-                <tr>
-                  <th>序号</th>
-                  <th>点位名称</th>
-                  <th>4G序列号</th>
-                  <th>状态</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(item, idx) in fourGList" :key="item.id" @click="handleClickRow(item.id)" @dblclick="openDevicePanel(item.id)">
-                  <td>{{ idx + 1 }}</td>
-                  <td>{{ item.name || "未命名" }}</td>
-                  <td>{{ item.sn }}</td>
-                   <td :class="item.gpsChannelOnline === 'online' ? 'online' : item.gpsChannelOnline === 'unknown' ? 'unknown' : 'offline'">
-                    {{ item.gpsChannelOnline === 'online' ? '在线' : item.gpsChannelOnline === 'unknown' ? '身份异常' : '离线' }}
-                  </td>
-                </tr>
-                <tr v-if="fourGList.length === 0">
-                  <td colspan="4">暂无点位数据</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </dv-border-box-1>
-      </div>
+    <!-- 直流柜 -->
+    <div v-show="activeDeviceTab === '直流柜'" class="scroll-wrap">
+      <el-input
+        type="text"
+        class="search-input"
+        placeholder="搜索名称/ID"
+        v-model="deviceSearch"
+        clearable
+        prefix-icon="el-icon-search"
+      />
+      <table class="device-table">
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>点位名称</th>
+            <th>点位ID</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item, idx) in tableList" :key="item.id" @click="handleClickRow(item.id)" @dblclick="openDevicePanel(item.id)">
+            <td>{{ idx + 1 }}</td>
+            <td>{{ item.name || "未命名" }}</td>
+            <td>{{ item.id }}</td>
+            <td :class="item.devChannelOnline === 'online' ? 'online' : item.devChannelOnline === 'unknown' ? 'unknown' : 'offline'">
+              {{ item.devChannelOnline === 'online' ? '在线' : item.devChannelOnline === 'unknown' ? '身份异常' : '离线' }}
+            </td>
+          </tr>
+          <tr v-if="tableList.length === 0">
+            <td colspan="4">暂无点位数据</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 4G-DTU -->
+    <div v-show="activeDeviceTab === '4G-DTU'" class="scroll-wrap">
+      <el-input
+        type="text"
+        class="search-input"
+        placeholder="搜索名称/ID"
+        v-model="deviceSearch"
+        clearable
+        prefix-icon="el-icon-search"
+      />
+      <table class="device-table">
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>点位名称</th>
+            <th>4G序列号</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="(item, idx) in fourGList" :key="item.id" @click="handleClickRow(item.id)" @dblclick="openDevicePanel(item.id)">
+            <td>{{ idx + 1 }}</td>
+            <td>{{ item.name || "未命名" }}</td>
+            <td>{{ item.sn }}</td>
+            <td :class="item.gpsChannelOnline === 'online' ? 'online' : item.gpsChannelOnline === 'unknown' ? 'unknown' : 'offline'">
+              {{ item.gpsChannelOnline === 'online' ? '在线' : item.gpsChannelOnline === 'unknown' ? '身份异常' : '离线' }}
+            </td>
+          </tr>
+          <tr v-if="fourGList.length === 0">
+            <td colspan="4">暂无点位数据</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </dv-border-box-1>
+</div>
 
       <DeviceControlPanel :visible.sync="showDevicePanel" :remoteId="remoteId" :devInfo="devInfo" :devStatusToPanel="devStatusToPanel"/>
       <MainControlPanel :visible="showMainPanel" @close="showMainPanel = false" />
@@ -1847,8 +1845,12 @@ export default {
   width: 19%;
   min-width: 240px;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 关键，阻止子元素向外撑 */
 }
 
+/* 恢复你原来 panel，不要改它为 flex */
 .panel {
   width: 100%;
   padding: 0;
@@ -1856,6 +1858,33 @@ export default {
   position: relative;
   background-color: #0b1229 !important;
   flex: 1;
+}
+
+/* 标题 + tab 正常流，然后滚动容器限制高度 */
+.scroll-wrap {
+  /* 估算：减去标题、tab、搜索框高度，按需微调 */
+  max-height: calc(100% - 120px);
+  /*max-height: 300px;*/
+  overflow-y: auto;
+  min-height: 0;
+}
+
+/* 可选滚动条美化 */
+.scroll-wrap::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-wrap::-webkit-scrollbar-track {
+  background: rgba(0, 22, 45, 0.45);
+  border-radius: 4px;
+}
+.scroll-wrap::-webkit-scrollbar-thumb {
+  background: #00ffff;
+  border-radius: 4px;
+  box-shadow: 0 0 7px rgba(0, 255, 255, 0.55);
+}
+.scroll-wrap::-webkit-scrollbar-thumb:hover {
+  background: #70ffff;
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.85);
 }
 
 .m-top {
