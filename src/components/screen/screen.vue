@@ -335,8 +335,8 @@ export default {
       deviceSearch: '',
       centerMarker: null,
       centerLabel: null,
-      defaultLng: 116.331644,
-      defaultLat: 40.043262,
+      defaultLng: 117.8168,
+      defaultLat: 36.4916,
       loginusertype: '',
       showTipModal: false,
       tipText: '',
@@ -429,10 +429,11 @@ export default {
         if (data.status === 'unknown') {
           console.warn('[screen] 未知设备store->updatePoint', data)
         } else {
-          console.log('[screen] 合法设备store->updatePoint :=', data)
+          console.log('[screen] 合法设备,不实时改map位置，store->updatePoint :=', data)
         }
-        if (!data || !data.cid) return
-        this.updateMapPointByID(data)
+        // 暂时隐掉 261215
+        // if (!data || !data.cid) return
+        // this.updateMapPointByID(data)
       },
       deep: true
     },
@@ -937,77 +938,6 @@ export default {
         console.error('全屏失败：', err)
       }
     },
-    // 20261125 del
-    // async toggleFullScreen () {
-    //   // 先判断：当前是F11原生全屏
-    //   const isF11Full = (Math.abs(window.innerHeight - screen.height) <= 2 && Math.abs(window.innerWidth - screen.width) <= 2 && !document.fullscreenElement)
-    //   if (isF11Full) {
-    //     this.$message.warning('当前是浏览器F11原生全屏，请按F11退出！')
-    //     return
-    //   }
-    //   try {
-    //     if (!document.fullscreenElement) {
-    //       await document.documentElement.requestFullscreen()
-    //       this.isFullScreen = true
-    //     } else {
-    //       await document.exitFullscreen()
-    //       this.isFullScreen = false
-    //     }
-    //   } catch (err) {
-    //     console.error('全屏失败：', err)
-    //   }
-    // },
-    // 20261125 del end
-    // toggleFullScreen (e) {
-    //   const targetDom = document.querySelector('.screen-page')
-    //   if (!this.isFullScreen) {
-    //     targetDom.requestFullscreen().catch(err => console.warn('全屏开启失败', err))
-    //     this.isFullScreen = true
-    //   } else {
-    //     document.exitFullscreen()
-    //     this.isFullScreen = false
-    //   }
-    //   e.target.blur()
-    // },
-    // async toggleFullScreen () {
-    //   try {
-    //     if (!document.fullscreenElement) {
-    //       // 进入全屏（和F11效果一致）
-    //       await document.documentElement.requestFullscreen()
-    //       this.isFullScreen = true
-    //     } else {
-    //       // 退出全屏
-    //       await document.exitFullscreen()
-    //       this.isFullScreen = false
-    //     }
-    //   } catch (err) {
-    //     console.error('全屏失败：', err)
-    //   }
-    //   // e.target.blur()
-    // },
-    // 大屏全屏按钮点击事件
-    // handleFullScreen () {
-    //   // 区分两种全屏：JSAPI全屏 / F11浏览器原生全屏
-    //   if (document.fullscreenElement) {
-    //     // 这是JS API进入的全屏，可以正常退出
-    //     document.exitFullscreen()
-    //     this.isFullScreen = false
-    //   } else {
-    //     // 重点：这里判断 —— 如果已经是F11全屏（浏览器全屏，但fullscreenElement为空）
-    //     // 无法用JS退出，给提示；否则执行JS全屏
-    //     const isBrowserF11Full = window.innerHeight === screen.height
-    //     if (isBrowserF11Full) {
-    //       this.$message.warning('当前是F11浏览器全屏，请先按F11退出，再使用大屏按钮')
-    //       return
-    //     }
-    //     // 正常进入JS大屏全屏
-    //     document.documentElement.requestFullscreen().then(() => {
-    //       this.isFullScreen = true
-    //     }).catch(err => {
-    //       console.error('全屏失败', err)
-    //     })
-    //   }
-    // },
     toggleDrawMode () {
       this.drawPointMode = !this.drawPointMode
       if (this.drawPointMode) this.showTip('已开启点位配置，点击地图任意位置弹出录入窗口')
@@ -1058,8 +988,8 @@ export default {
         const residual = container.querySelector('.amap-container')
         if (residual) residual.remove()
 
-        const initLng = 116.331644
-        const initLat = 40.043262
+        const initLng = this.defaultLng
+        const initLat = this.defaultLat
         this.map = new window.AMap.Map('container', { zoom: 12, center: [initLng, initLat], resizeEnable: true })
 
         window.AMap.plugin(['AMap.ToolBar', 'AMap.PlaceSearch'], () => {
