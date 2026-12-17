@@ -335,8 +335,8 @@ export default {
       deviceSearch: '',
       centerMarker: null,
       centerLabel: null,
-      defaultLng: 117.8168,
-      defaultLat: 36.4916,
+      defaultLng: 117.8188,
+      defaultLat: 36.5016,
       loginusertype: '',
       showTipModal: false,
       tipText: '',
@@ -988,8 +988,7 @@ export default {
         const residual = container.querySelector('.amap-container')
         if (residual) residual.remove()
 
-        const initLng = this.defaultLng
-        const initLat = this.defaultLat
+        const [initLng, initLat] = this.wgs84ToGcj02(this.defaultLng, this.defaultLat)
         this.map = new window.AMap.Map('container', { zoom: 12, center: [initLng, initLat], resizeEnable: true })
 
         window.AMap.plugin(['AMap.ToolBar', 'AMap.PlaceSearch'], () => {
@@ -1010,7 +1009,7 @@ export default {
         await this.loadGpsChannelStatus() // 须改进
         if (this.isDestroyed) return
 
-        this.createCenterMarker(this.defaultLng, this.defaultLat, '地图中心')
+        this.createCenterMarker(initLng, initLat, '地图中心')
 
         this.mapClickMap = (e) => {
           if (!this.drawPointMode) return
@@ -1177,33 +1176,6 @@ export default {
           marker.on('mouseover', item._handlers.mouseover)
           marker.on('mouseout', item._handlers.mouseout)
           marker.on('dblclick', item._handlers.dblclick)
-
-          // item._handlers.open = () => {
-          //   const timerId = setTimeout(() => {
-          //     if (this.isDestroyed) return
-          //     const winDom = mainInfoWin.getContentDom()
-          //     if (!winDom) return
-          //     item._winDom = winDom
-          //     winDom.onmouseenter = () => {
-          //       if (this.globalHoverTimer) { clearTimeout(this.globalHoverTimer); this.globalHoverTimer = null }
-          //     }
-          //     winDom.onmouseleave = () => {
-          //       this.globalHoverTimer = setTimeout(() => {
-          //         if (!this.isDestroyed) mainInfoWin.close()
-          //         this.globalHoverTimer = null
-          //       }, 500)
-          //     }
-          //     const btn = winDom.querySelector('.device-panel-btn')
-          //     if (btn) {
-          //       btn.onclick = (e) => {
-          //         e.stopPropagation()
-          //         mainInfoWin.close()
-          //         if (!this.isDestroyed) this.openDevicePanel(row.catalogid)
-          //       }
-          //     }
-          //   }, 150)
-          //   this.infoWinOpenTimers.push(timerId)
-          // }
           item._handlers.open = () => {
             const timerId = setTimeout(() => {
               if (this.isDestroyed) return
@@ -1448,8 +1420,9 @@ export default {
     },
 
     goDefaultCenter () {
-      this.map.setZoomAndCenter(12, [this.defaultLng, this.defaultLat])
-      this.createCenterMarker(this.defaultLng, this.defaultLat, '地图中心')
+      const [gcjL, gcjLa] = this.wgs84ToGcj02(this.defaultLng, this.defaultLat)
+      this.map.setZoomAndCenter(12, [gcjL, gcjLa])
+      this.createCenterMarker(gcjL, gcjLa, '地图中心')
     },
 
     createCenterMarker (lng, lat, name) {

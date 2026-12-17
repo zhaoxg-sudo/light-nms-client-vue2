@@ -335,7 +335,10 @@ export default {
 .device-auto-mode {
   color: #fff;
   font-size: 13px;
+  background: #0b1229; /* 新增，和大屏底色统一 */
+  padding: 4px;
 }
+
 .auto-top {
   margin-bottom: 8px;
 }

@@ -100,6 +100,7 @@ export default {
 
         const rawLng = Number(rawGpsData.lng)
         const rawLat = Number(rawGpsData.lat)
+        console.warn('✅后台推送原始GPS经纬度=', rawLng, rawLat, rawGpsData)
         if (isNaN(rawLng) || isNaN(rawLat) || rawLng < 70 || rawLng > 140 || rawLat < 15 || rawLat > 60) {
           console.warn('收到无效GPS经纬度，跳过本次点位更新', rawLng, rawLat, rawGpsData)
           return
