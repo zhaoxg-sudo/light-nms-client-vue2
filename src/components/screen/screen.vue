@@ -335,8 +335,8 @@ export default {
       deviceSearch: '',
       centerMarker: null,
       centerLabel: null,
-      defaultLng: 117.8188,
-      defaultLat: 36.5016,
+      defaultLng: 117.817583,
+      defaultLat: 36.496001,
       loginusertype: '',
       showTipModal: false,
       tipText: '',
@@ -429,11 +429,11 @@ export default {
         if (data.status === 'unknown') {
           console.warn('[screen] 未知设备store->updatePoint', data)
         } else {
-          console.log('[screen] 合法设备,不实时改map位置，store->updatePoint :=', data)
+          console.log('[screen] 合法设备,实时改map位置，store->updatePoint :=', data)
         }
         // 暂时隐掉 261215
-        // if (!data || !data.cid) return
-        // this.updateMapPointByID(data)
+        if (!data || !data.cid) return
+        this.updateMapPointByID(data)
       },
       deep: true
     },

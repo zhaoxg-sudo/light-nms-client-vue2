@@ -151,23 +151,32 @@
 
               <div class="dc-card-row">
                 <span class="dc-card-label">回路状态</span>
-                <span class="dc-card-value">
-                  {{ item.ctrlMode === 'stop' ? '停止(关)' : (item.status ? '开' : '关') }}
-                </span>
+                <span class="dc-card-value">{{ getLoopStatusText(item) }}</span>
               </div>
               <div class="dc-card-row">
-                <span class="dc-card-label">电压</span>
+                <span class="dc-card-label">输出电压</span>
                 <span class="dc-card-value">{{ item.voltage }} V</span>
               </div>
               <div class="dc-card-row">
-                <span class="dc-card-label">电流</span>
+                <span class="dc-card-label">输出电流</span>
                 <span class="dc-card-value">{{ item.current }} A</span>
               </div>
               <div class="dc-card-row">
-                <span class="dc-card-label">功率</span>
-                <span class="dc-card-value">{{ item.power }} kW</span>
+                <span class="dc-card-label">输出功率</span>
+                <span class="dc-card-value">{{ item.power }} W</span>
               </div>
-
+              <div class="dc-card-row">
+                <span class="dc-card-label">额定功率</span>
+                <span class="dc-card-value">{{ item.ratedPower }} W</span>
+              </div>
+              <div class="dc-card-row">
+                <span class="dc-card-label">温度1</span>
+                <span class="dc-card-value">{{ item.temp1 }} ℃</span>
+              </div>
+              <div class="dc-card-row">
+                <span class="dc-card-label">温度2</span>
+                <span class="dc-card-value">{{ item.temp2 }} ℃</span>
+              </div>
               <div class="loop-ctrl-area">
                 <template v-if="item.ctrlMode === 'manual'">
                   <div class="btn-row">
@@ -206,37 +215,40 @@
           </div>
 
           <template v-else>
-  <div class="single-loop-line">
-    <div class="single-loop-info">
-      <span>回路: {{ currentDcIndex + 1 }}</span>
-      <span>模式：
-        <span style="color:#00e5ff">
-          {{ dcLoopList[currentDcIndex].ctrlMode === 'manual' ? '手动' : dcLoopList[currentDcIndex].ctrlMode === 'stop' ? '停止' : '自动' }}
-        </span>
-      </span>
-      <span>状态：
-        {{ dcLoopList[currentDcIndex].ctrlMode === 'stop' ? '停止(关)' : (dcLoopList[currentDcIndex].status ? '开' : '关') }}
-      </span>
-      <span>直流电压: {{ dcLoopList[currentDcIndex].voltage }}V</span>
-      <span>直流电流: {{ dcLoopList[currentDcIndex].current }}A</span>
-      <span>直流功率: {{ dcLoopList[currentDcIndex].power }}kW</span>
-    </div>
-    <!-- 新增：模式切换按钮组，和全部回路的 mode-tab 逻辑一致 -->
-    <div class="mode-tab-group">
-      <span
-        class="mode-tab"
-        :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'manual'}"
-        @click="setLoopMode(currentDcIndex, 'manual')">手动</span>
-      <span
-        class="mode-tab"
-        :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'stop'}"
-        @click="setLoopMode(currentDcIndex, 'stop')">停止</span>
-      <span
-        class="mode-tab"
-        :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'auto'}"
-        @click="setLoopMode(currentDcIndex, 'auto')">自动</span>
-    </div>
-  </div>
+            <div class="single-loop-line">
+              <div class="single-loop-info" style="display:flex;flex-wrap:wrap;gap:8px;">
+                <!-- 第一行 -->
+                <span>回路: {{ currentDcIndex + 1 }}</span>
+                <span>回路状态：
+                  <span style="color:#00e5ff">
+                    {{ dcLoopList[currentDcIndex].ctrlMode === 'manual' ? '手动' : dcLoopList[currentDcIndex].ctrlMode === 'stop' ? '停止' : '自动' }}
+                  </span>
+                </span>
+                <span>输出电压: {{ dcLoopList[currentDcIndex].voltage ? dcLoopList[currentDcIndex].voltage : '--' }} V</span>
+                <span>输出电流: {{ dcLoopList[currentDcIndex].current ? dcLoopList[currentDcIndex].current : '--' }} A</span>
+                <!-- 第二行 -->
+                <span style="width:100%;"></span>
+                <span>输出功率: {{ dcLoopList[currentDcIndex].power ? dcLoopList[currentDcIndex].power : '--' }} kW</span>
+                <span>额定功率: {{ dcLoopList[currentDcIndex].ratedPower ? dcLoopList[currentDcIndex].ratedPower : '--' }} W</span>
+                <span>温度1: {{ dcLoopList[currentDcIndex].temp1 ? dcLoopList[currentDcIndex].temp1 : '--' }} ℃</span>
+                <span>温度2: {{ dcLoopList[currentDcIndex].temp2 ? dcLoopList[currentDcIndex].temp2 : '--' }} ℃</span>
+              </div>
+
+              <div class="mode-tab-group">
+                <span
+                  class="mode-tab"
+                  :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'manual'}"
+                  @click="setLoopMode(currentDcIndex, 'manual')">手动</span>
+                <span
+                  class="mode-tab"
+                  :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'stop'}"
+                  @click="setLoopMode(currentDcIndex, 'stop')">停止</span>
+                <span
+                  class="mode-tab"
+                  :class="{active: dcLoopList[currentDcIndex].ctrlMode === 'auto'}"
+                  @click="setLoopMode(currentDcIndex, 'auto')">自动</span>
+              </div>
+            </div>
 
   <div class="loop-ctrl-area" style="margin:8px 0;">
     <template v-if="dcLoopList[currentDcIndex].ctrlMode === 'manual'">
@@ -339,12 +351,12 @@ export default {
       showAutoDialog: false,
       autoConfigLoopIndex: 0,
       dcLoopList: [
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
-        { voltage: '0.00', current: '0.00', power: '0.00', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' }
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' },
+        { voltage: '0.00', current: '0.00', power: '0.00', ratedPower: '0', temp1: '--', temp2: '--', ctrlMode: 'manual', status: false, brightness: 0, autoModeName: '' }
       ],
       // switchLoops、dimmerLoops 保留在data里，防止原有其他逻辑报错，模板不再渲染
       switchLoops: Array.from({ length: 6 }, (_, i) => ({
@@ -374,6 +386,13 @@ export default {
     }
   },
   methods: {
+    getLoopStatusText (item) {
+      if (!item) return '--'
+      if (item.ctrlMode === 'stop') return '停止'
+      if (item.ctrlMode === 'manual') return '手动'
+      if (item.ctrlMode === 'auto') return '自动'
+      return '--'
+    },
     toggleDcAll () {
       this.showAllDc = !this.showAllDc
     },
@@ -486,7 +505,9 @@ export default {
       await this.sendCmd(`{"cmd":"synctime","id":"${this.remoteId}","time":"${timeStr}"}`)
     },
     async cmdReboot () {
-      await this.sendCmd(`{"cmd":"gettask","id":"000005832749"}`)
+      // await this.sendCmd(`{"cmd":"gettask","id":"000005832749"}`)
+      await this.sendCmd(`usr.cn#AT+UART?\r\n`)
+      // await this.sendCmd(`usr.cn#AT+Z`)
     },
 
     // 单回路设置模式
